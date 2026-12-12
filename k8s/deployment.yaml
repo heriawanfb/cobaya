@@ -34,7 +34,7 @@ spec:
                 }
                 res.writeHead(200, { "Content-Type": "application/json" });
                 res.end(JSON.stringify({
-                  message: "Argo CD test running on public node:22-alpine image",
+                  message: "HALOOOO BROOO, GUA TEMENNYA DORAAAAAA wkwk",
                   path: req.url || "/",
                   hostname: os.hostname()
                 }));
