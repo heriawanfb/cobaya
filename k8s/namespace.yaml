@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gitops-heri
+  labels:
+    app: simple-node-app
+    managed-by: argocd

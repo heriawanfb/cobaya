@@ -11,7 +11,7 @@ spec:
     path: k8s
   destination:
     server: https://kubernetes.default.svc
-    namespace: simple-node-app
+    namespace: gitops-heri
   syncPolicy:
     automated:
       prune: true
