@@ -17,25 +17,46 @@ spec:
     spec:
       containers:
         - name: simple-node-app
-          image: ghcr.io/heriawanfb/simple-node-docker-app:latest
+          image: docker.io/library/node:22-alpine
           imagePullPolicy: IfNotPresent
+          command:
+            - node
+            - -e
+            - |
+              const http = require("node:http");
+              const os = require("node:os");
+              const port = Number(process.env.PORT || 3000);
+              const server = http.createServer((req, res) => {
+                if (req.url === "/health") {
+                  res.writeHead(200, { "Content-Type": "application/json" });
+                  res.end(JSON.stringify({ status: "ok", hostname: os.hostname() }));
+                  return;
+                }
+                res.writeHead(200, { "Content-Type": "application/json" });
+                res.end(JSON.stringify({
+                  message: "Argo CD test running on public node:22-alpine image",
+                  path: req.url || "/",
+                  hostname: os.hostname()
+                }));
+              });
+              server.listen(port, "0.0.0.0", () => {
+                console.log("Listening on port", port);
+              });
           ports:
             - name: http
               containerPort: 3000
           env:
             - name: PORT
               value: "3000"
-            - name: APP_ENV
-              value: "production"
           readinessProbe:
             httpGet:
               path: /health
               port: http
-            initialDelaySeconds: 3
+            initialDelaySeconds: 2
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /health
               port: http
-            initialDelaySeconds: 10
+            initialDelaySeconds: 5
             periodSeconds: 15
