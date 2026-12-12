@@ -1,0 +1,13 @@
+{
+  "name": "simple-node-docker-app",
+  "version": "1.0.0",
+  "description": "Aplikasi Node.js sederhana yang dibungkus dengan Docker image",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
