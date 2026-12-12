@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: simple-node-app
-          image: ghcr.io/heriawanfb/simple-node-argocd-app:latest
+          image: ghcr.io/heriawanfb/simple-node-docker-app:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
