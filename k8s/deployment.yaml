@@ -34,9 +34,7 @@ spec:
                 }
                 res.writeHead(200, { "Content-Type": "application/json" });
                 res.end(JSON.stringify({
-                  message: "HALOOOO BROOO, GUA TEMENNYA DORAAAAAA wkwk",
-                  path: req.url || "/",
-                  hostname: os.hostname()
+                  message: "HALOOOO BROOO, GUA TEMENNYA DORAAAAAA wkwk"
                 }));
               });
               server.listen(port, "0.0.0.0", () => {
