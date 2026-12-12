@@ -2,7 +2,7 @@ const http = require("node:http");
 const os = require("node:os");
 
 const PORT = process.env.PORT || 3000;
-const APP_ENV = process.env.APP_ENV || "development";
+const APP_ENV = process.env.APP_ENV || "production";
 
 const server = http.createServer((req, res) => {
   const url = req.url || "/";
@@ -23,7 +23,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
     res.end(
       JSON.stringify({
-        app: "simple-node-docker-app",
+        app: "simple-node-argocd-app",
         environment: APP_ENV,
         hostname: os.hostname(),
         platform: `${os.type()} (${os.arch()})`,
@@ -36,7 +36,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
   res.end(
     JSON.stringify({
-      message: "Halo dari aplikasi Node.js di dalam Docker image!",
+      message: "Halo dari aplikasi Node.js yang di-deploy lewat Argo CD!",
       endpoints: ["/", "/health", "/api/info"]
     })
   );

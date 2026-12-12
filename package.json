@@ -1,7 +1,7 @@
 {
-  "name": "simple-node-docker-app",
+  "name": "simple-node-argocd-app",
   "version": "1.0.0",
-  "description": "Aplikasi Node.js sederhana yang dibungkus dengan Docker image",
+  "description": "Aplikasi Node.js sederhana dengan Dockerfile dan manifest Kubernetes untuk Argo CD",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js"

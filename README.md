@@ -1,8 +1,8 @@
-# Simple Node.js Docker App
+# Simple Node.js Argo CD App
 
-Repository contoh aplikasi Node.js sederhana lengkap dengan `Dockerfile` untuk membangun container image.
+Contoh aplikasi Node.js sederhana dengan `Dockerfile` dan manifest Kubernetes (`k8s/`) untuk dikelola oleh Argo CD.
 
-## Menjalankan Secara Lokal
+## Build Image
 
 ```bash
-npm start
+docker build -t ghcr.io/heriawanfb/simple-node-argocd-app:latest .
